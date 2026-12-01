@@ -32,7 +32,6 @@ function archive(data) {
   const machine = {};
   for (const k of MACHINE_KEYS) if (k in data) machine[k] = data[k];
   if (Object.keys(machine).length === 0) return;
-  // 合并，避免 pi 只改写部分字段时冲掉其余本机值。
   writeLocal({ ...readLocal(), ...machine });
 }
 
